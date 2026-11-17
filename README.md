@@ -1,21 +1,23 @@
-# Robust Arrhythmia Classification from PPG Signals
+# PPG 신호 기반 강건한 부정맥 분류
 
-Further details regarding this project are available in the attached PPT file!
+[English](README.en.md)
+
+자세한 내용은 함께 올려 둔 발표 자료(PPT)를 참고해 주세요.
 &nbsp;<br>
 
-## 📌 Project Overview
-This project focuses on building a robust 1D-CNN (VGG-based) model to classify arrhythmia using PPG biosignals. 
-The core objective was to overcome the inherent noise and variability in human-generated data through a high-fidelity preprocessing pipeline.
+## 📌 프로젝트 개요
+PPG 생체신호로 부정맥을 분류하는 강건한 1D-CNN(VGG 기반) 모델을 만든 프로젝트입니다.
+핵심 목표는 정교한 전처리 파이프라인으로, 사람에게서 얻은 데이터에 본래 섞여 있는 잡음과 개인차를 극복하는 것이었습니다.
 
-## 🛠️ Key Research Points & Decisions
-* **Decision 1: Morphological Normalization via Stretching** 
-  - Instead of simple padding, I applied **Cubic Spline Interpolation** to normalize segment lengths to 2,000 samples.
-    This preserved the vital morphological features of the PPG wave, which are critical for arrhythmia detection.
-* **Decision 2: Stability over Complexity** 
-  - Implemented a modified VGG-1D architecture with **He Initialization** and **L2 Regularization** . 
-  - Used **ReduceLROnPlateau** to achieve stable convergence despite the small dataset (20 patients).
+## 🛠️ 핵심 연구 포인트와 결정
+* **결정 1: 늘이기(stretching)를 통한 파형 정규화**
+  - 단순 패딩 대신 **3차 스플라인 보간(Cubic Spline Interpolation)** 으로 구간 길이를 2,000 샘플로 맞췄습니다.
+    이렇게 해서 부정맥 검출에 중요한 PPG 파형의 형태적 특징을 보존했습니다.
+* **결정 2: 복잡도보다 안정성**
+  - **He 초기화**와 **L2 정규화**를 적용한 변형 VGG-1D 구조를 구현했습니다.
+  - 데이터셋이 작았지만(환자 20명) **ReduceLROnPlateau** 로 안정적으로 수렴시켰습니다.
 
-## 📊 Results
-* **Accuracy:** 0.7049 
-* **AUC:** 0.8297 
-* **Insight:** The experiment proved that in human-centric sensing, the quality of signal interpretation (preprocessing) often dictates model performance more than the model capacity itself.
+## 📊 결과
+* **정확도(Accuracy):** 0.7049
+* **AUC:** 0.8297
+* **인사이트:** 사람을 대상으로 한 센싱에서는 모델 용량 자체보다 신호 해석(전처리)의 품질이 성능을 좌우하는 경우가 많다는 것을 실험으로 확인했습니다.
