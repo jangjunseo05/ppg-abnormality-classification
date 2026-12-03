@@ -1,21 +1,15 @@
-# Robust Arrhythmia Classification from PPG Signals
+# Arrhythmia Classification from PPG Signals
 
-Further details regarding this project are available in the attached PPT file!
-&nbsp;<br>
+[한국어](README.md)
 
 ## 📌 Project Overview
-This project focuses on building a robust 1D-CNN (VGG-based) model to classify arrhythmia using PPG biosignals. 
-The core objective was to overcome the inherent noise and variability in human-generated data through a high-fidelity preprocessing pipeline.
+A 1D-CNN (VGG-style) model that classifies normal vs. arrhythmia from the PPG signals of 20 patients (10 normal, 10 arrhythmia).
 
-## 🛠️ Key Research Points & Decisions
-* **Decision 1: Morphological Normalization via Stretching** 
-  - Instead of simple padding, I applied **Cubic Spline Interpolation** to normalize segment lengths to 2,000 samples.
-    This preserved the vital morphological features of the PPG wave, which are critical for arrhythmia detection.
-* **Decision 2: Stability over Complexity** 
-  - Implemented a modified VGG-1D architecture with **He Initialization** and **L2 Regularization** . 
-  - Used **ReduceLROnPlateau** to achieve stable convergence despite the small dataset (20 patients).
+## 🛠️ Preprocessing and Model
+* **Beat segmentation:** Peaks were found on the signal passed through a 3rd-order Butterworth low-pass filter (5 Hz), and the raw signal was cut into 8-peak units (`divByPeak.ipynb`). The peak count was chosen by computing the maximum segment length for 8-25 peaks and keeping it within 2,000 points (`checkPeakNum.ipynb`).
+* **Length normalization:** Instead of simple padding, segments were stretched to 2,000 points with cubic interpolation.
+* **Model:** VGG-style 1D-CNN (4 blocks), He initialization, L2 regularization, ReduceLROnPlateau (`ppg.ipynb`).
 
-## 📊 Results
-* **Accuracy:** 0.7049 
-* **AUC:** 0.8297 
-* **Insight:** The experiment proved that in human-centric sensing, the quality of signal interpretation (preprocessing) often dictates model performance more than the model capacity itself.
+## 📊 Results (61 test segments)
+* Accuracy 0.7049, AUC 0.8297, recall 0.9688, specificity 0.4138
+* Limitations: few patients (20), low specificity, and the learning rate was tuned on the test set with no separate validation set (`validation_data=(X_test, y_test)`), so results may be optimistic.
